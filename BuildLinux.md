@@ -17,3 +17,9 @@ Intall it using:
 ```
 sudo ./install.sh /usr
 ```
+
+To build a program using JNGL use:
+
+```
+g++ main.cpp $(pkg-config jngl --cflags --libs)
+```
