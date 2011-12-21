@@ -17,7 +17,7 @@ Then we start with the main loop. The Function [[jngl::Running|Running]] will al
 ```cpp
 while jngl.Running():
 	# Here we can do all the drawing
-	jngl.SwapBuffers();
+	jngl.SwapBuffers()
 ```
 
 The SwapBuffers function actually displays everything you have drawn before to the screen. For now we don't want to draw anything, a blank window is enough.
