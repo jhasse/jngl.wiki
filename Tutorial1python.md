@@ -16,7 +16,7 @@ Then we start with the main loop. The Function [[jngl::Running|Running]] will al
 
 ```cpp
 while jngl.Running():
-	// Here we can do all the drawing
+	# Here we can do all the drawing
 	jngl.SwapBuffers();
 ```
 
