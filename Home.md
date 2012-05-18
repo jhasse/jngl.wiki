@@ -4,11 +4,6 @@ JNGL aims to be one of the easiest 2D libraries for C++ and Python. It uses Open
 
 It currently works on Windows, Mac and Linux.
 
-## Downloads
-
-* [JNGL 0.9.5 for MinGW 4.5.2](https://github.com/downloads/jhasse/JNGL/JNGL%200.9.5%20%28MinGW%29.exe)
-* [JNGL 0.9.5 for Python 2.7 (32 bit)](https://github.com/downloads/jhasse/JNGL/JNGL%200.9.5%20%28Python%202.7%29.exe)
-
 ## Tutorials
 
 * [[How to build JNGL on Windows|BuildWindows]]
