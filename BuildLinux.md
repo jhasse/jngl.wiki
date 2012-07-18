@@ -29,5 +29,5 @@ g++ main.cpp $(pkg-config jngl --cflags --libs)
 ```
 sudo apt-get install libboost-python-dev python3-dev
 scons python=1
-sudo cp python/libjngl.so /usr/lib/python3.2/dist-packages/jngl.so
+sudo cp python/libjngl.so /usr/lib/python3/dist-packages/jngl.so
 ```
