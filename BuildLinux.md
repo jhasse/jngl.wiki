@@ -23,3 +23,11 @@ To build a program using JNGL use:
 ```
 g++ main.cpp $(pkg-config jngl --cflags --libs)
 ```
+
+## Python bindings
+
+```
+sudo apt-get install libboost-python-dev
+scons python=1
+sudo cp python/libjngl.so /usr/lib/python2.7/dist-packages/jngl.so
+```
