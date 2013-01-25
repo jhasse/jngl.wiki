@@ -1,16 +1,16 @@
 # Building JNGL on Linux
 
-First clone JNGL:
+To install JNGL's build dependencies use the following command on Ubuntu:
+
+```
+sudo apt-get install libglib2.0-dev libglu1-mesa-dev libgl1-mesa-dev libfreetype6-dev libfontconfig1-dev libxxf86vm-dev libxext-dev libjpeg62-dev libpng12-dev libvorbis-dev libopenal-dev scons libglew1.5-dev libboost-dev g++ libwebp-dev git
+```
+
+Then clone JNGL:
 
 ```
 git clone https://github.com/jhasse/jngl.git
 cd jngl
-```
-
-To install JNGL's build dependencies use the following command on Ubuntu:
-
-```
-sudo apt-get install libglib2.0-dev libglu1-mesa-dev libgl1-mesa-dev libfreetype6-dev libfontconfig1-dev libxxf86vm-dev libxext-dev libjpeg62-dev libpng12-dev libvorbis-dev libopenal-dev scons libglew1.5-dev libboost-dev g++ libwebp-dev
 ```
 
 Build JNGL using:
