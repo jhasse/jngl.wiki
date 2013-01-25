@@ -1,5 +1,12 @@
 # Building JNGL on Linux
 
+First clone JNGL:
+
+```
+git clone https://github.com/jhasse/jngl.git
+cd jngl
+```
+
 To install JNGL's build dependencies use the following command on Ubuntu:
 
 ```
