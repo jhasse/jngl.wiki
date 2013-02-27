@@ -15,19 +15,16 @@ Finally you will have to add a new cpp file. Click **[File}->[New]->[Empty File]
 
 Then copy the following code into the file, save, compile and run the project:
 
-```
+```cpp
 #include <jngl.hpp>
 
-int main()
-{
-	jngl::ShowWindow("Tutorial 1 - First Window", 800, 600);
-	while(jngl::Running())
-	{
+int main() {
+	jngl::showWindow("Tutorial 1 - First Window", 800, 600);
+	while (jngl::running()) {
 		// Here we can do all the drawing
-		jngl::SwapBuffers();
+		jngl::swapBuffers();
 	}
-	return 0;
 }
 ```
 
-(This is the code from the [Tutorial 1 - First Window](https://github.com/jhasse/jngl/wiki/Tutorial1) )
+(This is the code from the [[Tutorial 1 - First Window|Tutorial1]])
