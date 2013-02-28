@@ -24,4 +24,4 @@ The SwapBuffers function actually displays everything you have drawn before to t
 
 Try to run this program and you should see a blank window. When you close it our program should end.
 
-[[Next tutorial|Tutorial2python]]
+[[Next tutorial|Tutorial2Python]]
