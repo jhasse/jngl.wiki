@@ -7,5 +7,5 @@
 
 ## Python
 
-* [[1 First Window|Tutorial1Python]]
+* [[1 First Window|Tutorial1python]]
 * more tutorials coming soon
