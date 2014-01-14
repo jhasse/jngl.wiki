@@ -19,6 +19,7 @@ Then we start with the main loop. The Function jngl::running will always return 
 
 ```cpp
 	while (jngl::running()) {
+		jngl::updateInput();
 		// Here we can do all the drawing
 		jngl::swapBuffers();
 	}
