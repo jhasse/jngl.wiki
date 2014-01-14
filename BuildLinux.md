@@ -28,7 +28,7 @@ sudo ./install.sh /usr
 To build a program using JNGL use:
 
 ```
-g++ main.cpp $(pkg-config jngl --cflags --libs)
+g++ main.cpp -std=c++11 $(pkg-config jngl --cflags --libs)
 ```
 
 ## Python bindings
