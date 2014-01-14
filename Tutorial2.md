@@ -5,6 +5,7 @@ We now want to print "Hello World!" on the screen. This can be easily done by ca
 
 int main() {
     while (jngl::running()) {
+        jngl::updateInput();
         jngl::print("Hello World!", -100, -10);
         jngl::swapBuffers();
     }
