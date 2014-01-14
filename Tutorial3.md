@@ -1,4 +1,4 @@
-# Tutorial 3 - Drawing images
+# Drawing images
 
 To draw an image use `jngl::draw`. Let's say you have picture `jngl.png` lying next to your executable. Draw it like this:
 
