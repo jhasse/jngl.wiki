@@ -36,7 +36,7 @@ Before we exit our program, we call `hideWindow()` to clean up.
 
 Try to compile this program and you should see a blank window. When you close it, our program should end.
 
-Some platforms (e.g. Android) don't have a normal `main` function. JNGL provides a macro for supporting those:
+Some platforms (e.g. Android) don't have a normal `main` function. JNGL provides a macro to handle this case:
 
 ```cpp
 #include <jngl.hpp>
