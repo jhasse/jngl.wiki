@@ -16,6 +16,7 @@ Then we start with the main loop. The Function jngl.running will always return T
 
 ```py
 while jngl.running():
+	jngl.updateInput()
 	# Here we can do all the drawing
 	jngl.swapBuffers()
 ```
