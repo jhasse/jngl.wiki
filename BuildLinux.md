@@ -10,7 +10,7 @@ cd jngl
 Build JNGL using:
 
 ```
-meson build
+meson build --buildtype release
 ninja -C build
 ```
 
