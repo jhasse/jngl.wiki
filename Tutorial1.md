@@ -23,11 +23,33 @@ Then we start with the main loop. The Function jngl::running will always return 
 		// Here we can do all the drawing
 		jngl::swapBuffers();
 	}
-}
 ```
 
 The SwapBuffers function actually displays everything you have drawn before to the screen. For now we don't want to draw anything, a blank window is enough.
 
-Try to compile this program and you should see a blank window. When you close it our program should end.
+```cpp
+	jngl::hideWindow();
+}
+```
+
+Before we exit our program, we call `hideWindow()` to clean up.
+
+Try to compile this program and you should see a blank window. When you close it, our program should end.
+
+Some platforms (e.g. Android) don't have a normal `main` function. JNGL provides a macro for supporting those:
+
+```cpp
+#include <jngl.hpp>
+
+JNGL_MAIN_BEGIN {
+	while (jngl::running()) {
+		jngl::updateInput();
+		// Here we can do all the drawing
+		jngl::swapBuffers();
+	}
+} JNGL_MAIN_END
+```
+
+This macro also handles calling `jngl::hideWindow()` at the end, so we can remove that line.
 
 [[Next tutorial|Tutorial2]]
