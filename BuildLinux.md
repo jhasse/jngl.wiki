@@ -14,7 +14,7 @@ meson build --buildtype release
 ninja -C build
 ```
 
-Intall it using:
+Install it using:
 
 ```
 sudo ninja -C build install
