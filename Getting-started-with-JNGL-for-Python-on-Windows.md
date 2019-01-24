@@ -1,0 +1,3 @@
+Download and install Python 3.6 (32 bit) for Windows from [here](https://www.python.org/downloads/release/python-368/) ([direct link to the web-based installer](https://www.python.org/ftp/python/3.6.8/python-3.6.8-webinstall.exe)). Then install JNGL for Python from [the release page](https://github.com/jhasse/jngl/releases/tag/v1.4.0). That's it, now `import jngl` should work!
+
+[[Start the Python tutorial|Tutorial1Python]]
