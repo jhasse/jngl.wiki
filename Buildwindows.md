@@ -1,5 +1,4 @@
 # Building JNGL on Windows
 
-* Install Visual Studio 2012 with C++ support.
-* Install the boost libraries (headers only): http://www.boost.org/
+* Install Visual Studio 2017 with C++ support.
 * Open `visualcpp/JNGL.sln`. Build JNGL by pressing F5.
