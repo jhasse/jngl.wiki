@@ -1,11 +1,16 @@
 # Build JNGL on Android
 
-Download the [Android SDK](http://developer.android.com/sdk/index.html) and [the NDK](http://developer.android.com/tools/sdk/ndk/index.html).
+Open `android/test` in Android Studio and build it.
 
-Run (where \<ndk\> is the path where you extracted the NDK)
+### Compiling custom libtheora.a for Android (deprecated)
+
+Copy `android/test/app/.externalNativeBuild/cmake/debug/armeabi-v7a/jngl/ogg/include/ogg` to
+`theora/include/ogg`.
 
 ```
-<ndk>/ndk-build
+dnf install python2 cmake
+$ANDROID_HOME/ndk-bundle/build/tools/make_standalone_toolchain.py --arch arm --api 21 --install-dir /tmp/my-android-toolchain
+mkdir build-android
+cd build-android
+cmake -DCMAKE_SYSTEM_NAME=Android -DCMAKE_ANDROID_STANDALONE_TOOLCHAIN=/tmp/my-android-toolchain -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=/tmp/my-android-toolchain/bin/arm-linux-androideabi-gcc -DCMAKE_ASM_COMPILER=/tmp/my-android-toolchain/bin/arm-linux-androideabi-gcc -DCMAKE_ASM_FLAGS=-march=armv7-a ..
 ```
-
-inside _android/jngl_.
