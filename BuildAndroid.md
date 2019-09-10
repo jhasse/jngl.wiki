@@ -1,11 +1,11 @@
 # Build JNGL on Android
 
-To build JNGL (not to use it) you'll need header-only Boost. Either copy the Boost header folder (called `boost`) into `$ANDROID_HOME/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/`. If `$ANDROID_HOME` isn't defined, it's default value is
+To build JNGL (not to use it) you'll need header-only Boost. [Download Boost](https://www.boost.org/users/download/) and copy the Boost header folder (called `boost`) into `$ANDROID_HOME/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/`. If `$ANDROID_HOME` isn't defined, it's default value is
 
 * `~/Android/Sdk` on Linux
 * `%LocalAppData%/Android/Sdk` on Windows
 
-Run `make` in the `android/` folder, which will set up a symlink to `/usr/include/boost` in `android/include`. Now open `android/test` in Android Studio and build it.
+Now open `android/test` in Android Studio and build it.
 
 ### Compiling custom libtheora.a for Android (deprecated)
 
