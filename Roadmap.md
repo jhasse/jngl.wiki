@@ -5,6 +5,7 @@
   * [ ] 64-bit support for CMake
 * [ ] Use spdlog for logging
   * [ ] Wait for CMake's FetchContent becoming available in Android's CMake
+  * [ ] Remove repositories from `android/.gitignore`
 * [ ] Remove Tup build support
   * [ ] Port Ghostly Intruders to CMake or Meson
 * [ ] Migrate from custom Xcode project to CMake
