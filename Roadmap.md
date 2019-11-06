@@ -1,5 +1,5 @@
 * [ ] Migrate from custom Visual Studio files to CMake
-  * [ ] Make Python bindings work with CMake (pybind11? Or remove them?)
+  * [x] Make Python bindings work with CMake (pybind11? Or remove them?)
   * [ ] Add Travis CI (or Azure Pipelines?) Windows job which uses CMake
   * [ ] Remove AppVeyor CI
   * [ ] 64-bit support for CMake
