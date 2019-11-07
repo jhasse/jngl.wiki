@@ -1,7 +1,7 @@
 * [ ] Migrate from custom Visual Studio files to CMake
   * [x] Make Python bindings work with CMake (pybind11? Or remove them?)
   * [ ] Add Travis CI (or Azure Pipelines?) Windows job which uses CMake
-  * [ ] Remove AppVeyor CI
+  * [x] Remove AppVeyor CI
   * [ ] 64-bit support for CMake
 * [ ] Use spdlog for logging
   * [ ] Wait for CMake's FetchContent becoming available in Android's CMake
