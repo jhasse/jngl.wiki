@@ -7,7 +7,7 @@
   * [ ] Wait for CMake's FetchContent becoming available in Android's CMake
   * [ ] Remove repositories from `android/.gitignore`
 * [ ] Remove Tup build support
-  * [ ] Port Ghostly Intruders to CMake or Meson
+  * [x] Port Ghostly Intruders to CMake or Meson
 * [ ] Migrate from custom Xcode project to CMake
   * [ ] Port jngl-test with CMake on iOS
   * [ ] Port SWS to CMake on iOS
