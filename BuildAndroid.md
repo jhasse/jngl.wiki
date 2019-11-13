@@ -5,6 +5,12 @@ To build JNGL (not to use it) you'll need header-only Boost. [Download Boost](ht
 * `~/Android/Sdk` on Linux
 * `%LocalAppData%/Android/Sdk` on Windows
 
+If you have the system Boost installed on Linux you can run:
+
+```
+ln -s /usr/include/boost $ANDROID_HOME/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/
+```
+
 Now open `android/test` in Android Studio and build it.
 
 ### Compiling custom libtheora.a for Android (deprecated)
