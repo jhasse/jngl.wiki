@@ -4,6 +4,7 @@ To build JNGL (not to use it) you'll need header-only Boost. [Download Boost](ht
 
 * `~/Android/Sdk` on Linux
 * `%LocalAppData%/Android/Sdk` on Windows
+* `~/Library/Android/sdk/` on Mac
 
 If you have the system Boost installed on Linux you can run:
 
