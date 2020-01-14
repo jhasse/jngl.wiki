@@ -6,7 +6,7 @@
 * [ ] Use spdlog for logging
   * [ ] Wait for CMake's FetchContent becoming available in Android's CMake
   * [ ] Remove repositories from `android/.gitignore`
-* [ ] Remove Tup build support
+* [x] Remove Tup build support
   * [x] Port Ghostly Intruders to CMake or Meson
 * [ ] Migrate from custom Xcode project to CMake
   * [ ] Port jngl-test with CMake on iOS
