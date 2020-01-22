@@ -9,5 +9,5 @@
 * [x] Remove Tup build support
   * [x] Port Ghostly Intruders to CMake or Meson
 * [ ] Migrate from custom Xcode project to CMake
-  * [ ] Port jngl-test with CMake on iOS
+  * [x] Port jngl-test with CMake on iOS
   * [ ] Port SWS to CMake on iOS
