@@ -1,3 +1,5 @@
+See https://github.com/jhasse/jngl#ios
+
 In AppleTVs plist.in file you can set the gamepad type. ExtendedGamepad = Xbox gamepad
 
 ```
