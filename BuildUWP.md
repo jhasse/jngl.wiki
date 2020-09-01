@@ -16,6 +16,10 @@ target_os = "winuwp"
 
 `VisualC-WinRT\UWP_VS2015\SDL-UWP.sln`
 
+## OpenAL Soft
+
+Clone https://github.com/kakashidinho/openal-soft-winphone and build `winrt.vs2015/OpenAL.sln`.
+
 ## JNGL
 
 ```
