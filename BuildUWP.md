@@ -14,6 +14,8 @@ is_clang = false
 target_os = "winuwp"
 ```
 
+Copy the folder `include/GLES3` to `include/uwp` in JNGL.
+
 ## SDL2
 
 Download the latest [SDL2 source snapshot](http://libsdl.org/hg.php) and build `VisualC-WinRT\UWP_VS2015\SDL-UWP.sln` in x64+Release.
