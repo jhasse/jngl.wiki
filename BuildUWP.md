@@ -14,15 +14,19 @@ is_clang = false
 target_os = "winuwp"
 ```
 
-Copy the folder `include/GLES3` to `include/uwp` in JNGL.
+Copy the folders `include/GLES3` and `include/KHR` to `include/uwp` in JNGL.
 
 ## SDL2
 
 Download the latest [SDL2 source snapshot](http://libsdl.org/hg.php) and build `VisualC-WinRT\UWP_VS2015\SDL-UWP.sln` in x64+Release.
 
+Copy all files from the `include` folder to `include/uwp` in JNGL.
+
 ## OpenAL Soft
 
 Clone https://github.com/kakashidinho/openal-soft-winphone and build `winrt.vs2015/OpenAL.sln` in x64+Release.
+
+Copy the folder `include/AL` into `include/uwp` in JNGL.
 
 ## JNGL
 
