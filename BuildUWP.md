@@ -1,5 +1,7 @@
 # Build for the UWP (Windows Store, Xbox)
 
+First prepare some directories: Create `include\uwp` and `lib\uwp\x86_64` in JNGL.
+
 ## ANGLE
 
 See https://chromium.googlesource.com/angle/angle/+/master/doc/DevSetup.md
@@ -14,11 +16,11 @@ target_os = "winuwp"
 
 ## SDL2
 
-`VisualC-WinRT\UWP_VS2015\SDL-UWP.sln`
+Download the latest [SDL2 source snapshot](http://libsdl.org/hg.php) and build `VisualC-WinRT\UWP_VS2015\SDL-UWP.sln` in x64+Release.
 
 ## OpenAL Soft
 
-Clone https://github.com/kakashidinho/openal-soft-winphone and build `winrt.vs2015/OpenAL.sln`.
+Clone https://github.com/kakashidinho/openal-soft-winphone and build `winrt.vs2015/OpenAL.sln` in x64+Release.
 
 ## JNGL
 
