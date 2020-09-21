@@ -14,7 +14,9 @@ is_clang = false
 target_os = "winuwp"
 ```
 
-Copy the folders `include/GLES3` and `include/KHR` to `include/uwp` in JNGL and `out/Release/libGLESv2.*` to `lib/uwp/x86_64`.
+Copy
+ * the folders `include/GLES3` and `include/KHR` to `include/uwp` in JNGL,
+ * `out/Release/libEGL.dll` and `out/Release/libGLESv2.*` to `lib/uwp/x86_64`.
 
 ## SDL2
 
