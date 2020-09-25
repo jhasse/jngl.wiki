@@ -8,6 +8,6 @@
   * [ ] Remove repositories from `android/.gitignore`
 * [x] Remove Tup build support
   * [x] Port Ghostly Intruders to CMake or Meson
-* [ ] Migrate from custom Xcode project to CMake
+* [x] Migrate from custom Xcode project to CMake
   * [x] Port jngl-test with CMake on iOS
-  * [ ] Port SWS to CMake on iOS
+  * [x] Port SWS to CMake on iOS
