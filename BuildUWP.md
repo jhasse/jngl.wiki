@@ -30,7 +30,7 @@ Copy all files from the `include` folder to `include/uwp` in JNGL and `VisualC-W
 
 Clone https://github.com/kakashidinho/openal-soft-winphone and build `winrt.vs2015/OpenAL.sln` in x64+Release.
 
-Copy the folder `include/AL` into `include/uwp` in JNGL and `winrt.vs2015\x64\Release\OpenAL.*` to `lib/uwp/x86_64`.
+Copy the folder `include/AL` into `include/uwp` in JNGL and `winrt.vs2015\x64\Release\OpenAL\OpenAL.*` to `lib/uwp/x86_64`.
 
 ## JNGL
 
