@@ -35,5 +35,5 @@ Copy the folder `include/AL` into `include/uwp` in JNGL and `winrt.vs2015\x64\Re
 ## JNGL
 
 ```
-cmake -Bbuild-uwp -DCMAKE_SYSTEM_NAME=WindowsStore '-DCMAKE_SYSTEM_VERSION=10.0'
+cmake -Bbuild-uwp -DCMAKE_SYSTEM_NAME=WindowsStore "-DCMAKE_SYSTEM_VERSION=10.0"
 ```
