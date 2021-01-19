@@ -132,7 +132,7 @@ cmake -Bbuild -DCMAKE_EXPORT_COMPILE_COMMANDS=1 -DCMAKE_BUILD_TYPE=Debug
 cmake --build build
 ./build/mygame
 ```
-6. To setup VS Code you have to crate two config files in a .vscode folder. (Yes with the . in front of the folder name)
+7. To setup VS Code you have to crate two config files in a .vscode folder. (Yes with the . in front of the folder name)
 ```
 mygame/
 ├── .vscode/
@@ -257,9 +257,11 @@ mygame/
 	}
 }
 ```
-> Now you can delete the old build folder and go to the debugging tab of VSCode and select `mygame (C/C++ extension)` and press F5
+8. Now you can delete the old build folder and go to the debugging tab of VSCode and select `mygame (C/C++ extension)` and press F5
 
 
+<!---
 6. Build for target platform
 7. Setup CI for target platform with [GitLab](gitlab.com)
 8. What’s next? Check out our [example game](https://gitlab.com/jhasse/ggj2020)
+-->
