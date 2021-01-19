@@ -1,5 +1,5 @@
 
-1. (Optional but recommended) Install VS Code and the [C++ Addon](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
+1. (Optional but recommended) Install [VS Code](https://code.visualstudio.com/) and the [C++ Addon](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
 2. Install dependencies:
 > * [Linux](https://github.com/jhasse/jngl#linux)
 > * [Mac](https://github.com/jhasse/jngl#mac)
