@@ -16,6 +16,7 @@ mygame/
 ```
 cd subprojects
 git clone https://github.com/jhasse/jngl.git
+cd ..
 ```
 5. Create a game.cpp file in src and add the [Hello World](https://github.com/jhasse/jngl/wiki/Tutorial2) code
 6. Add this project setup in your CMakeLists.txt
