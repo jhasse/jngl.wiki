@@ -14,7 +14,7 @@ mygame/
 └── CMakeLists.txt
 ```
 4. Clone JNGL into subprojects
-```
+```shell
 cd subprojects
 git clone https://github.com/jhasse/jngl.git
 cd ..
