@@ -1,6 +1,6 @@
 JNGL had bindings to Python 3, but they were discontinued, as it is quite hard to get them to work on iOS, Android or consoles like the Switch.
 
-You can still build them by switching to the python branch:
+You can still build them by switching to the [python branch](https://github.com/jhasse/jngl/tree/python):
 
 ```
 sudo apt install python3-dev pybind11-dev # Debian/Ubuntu
