@@ -2,8 +2,8 @@ JNGL had bindings to Python 3, but they were discontinued, as it is quite hard t
 
 You can still build them by switching to the [python branch](https://github.com/jhasse/jngl/tree/python):
 
-```
-sudo apt install python3-dev pybind11-dev # Debian/Ubuntu
+```sh
+sudo apt install meson python3-dev pybind11-dev # Debian/Ubuntu
 git switch python
 meson build-python -Dpython=true
 sudo ninja -Cbuild-python install
