@@ -6,7 +6,7 @@
 > * [Windows](https://github.com/jhasse/jngl#windows)
 3. Create a project folder with tree sub folders (src, data, subprojects) and a CMakeLists.txt. Than open the project folder with VS Code
 ```
-myproject/
+mygame/
 ├── src/
 ├── data/
 ├── subprojects/
@@ -18,7 +18,234 @@ cd subprojects
 git clone https://github.com/jhasse/jngl.git
 ```
 5. Create a game.cpp file in src and add the [Hello World](https://github.com/jhasse/jngl/wiki/Tutorial2) code
-> * Press F5 to Debugg your game 
+6. Add this project setup in your CMakeLists.txt
+```
+cmake_minimum_required(VERSION 3.6)
+
+project(mygame LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 14)
+if(NOT MSVC)
+	set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fdiagnostics-color")
+endif()
+
+add_subdirectory(subprojects/jngl)
+
+
+set(MYGAME_SANITIZE_ADDRESS_DEFAULT ON)
+if ("${CMAKE_SYSTEM_NAME}" STREQUAL "Windows" OR ANDROID OR CMAKE_BUILD_TYPE MATCHES "Release")
+	set(MYGAME_SANITIZE_ADDRESS_DEFAULT OFF)
+endif()
+option(MYGAME_SANITIZE_ADDRESS "Enable AddressSanitizer" ${MYGAME_SANITIZE_ADDRESS_DEFAULT})
+if(MYGAME_SANITIZE_ADDRESS)
+	set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-omit-frame-pointer -fsanitize=address")
+	set (CMAKE_LINKER_FLAGS "${CMAKE_LINKER_FLAGS} -fno-omit-frame-pointer -fsanitize=address")
+endif()
+
+file(GLOB SOURCES CONFIGURE_DEPENDS
+	src/*.cpp
+)
+if(ANDROID)
+	# build native_app_glue as a static lib
+	set(${CMAKE_C_FLAGS}, "${CMAKE_C_FLAGS}")
+	add_library(native_app_glue STATIC
+		${ANDROID_NDK}/sources/android/native_app_glue/android_native_app_glue.c)
+
+	# now build app's shared lib
+	set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++14 -Wall")
+
+	# Export ANativeActivity_onCreate(),
+	# Refer to: https://github.com/android-ndk/ndk/issues/381.
+	set(CMAKE_SHARED_LINKER_FLAGS
+		"${CMAKE_SHARED_LINKER_FLAGS} -u ANativeActivity_onCreate")
+
+	add_library(mygame SHARED ${SOURCES})
+
+	target_include_directories(mygame PRIVATE
+		${ANDROID_NDK}/sources/android/native_app_glue
+		../../../../../../src
+		../../../../../include
+	)
+
+	# add lib dependencies
+	target_link_libraries(mygame
+		android
+		native_app_glue
+		EGL
+		GLESv3
+		OpenSLES
+		log
+		z
+		jngl
+	)
+
+
+	add_library(bootstrap SHARED android/app/src/main/cpp/bootstrap.cpp)
+
+	target_include_directories(bootstrap PRIVATE
+		${ANDROID_NDK}/sources/android/native_app_glue)
+
+	# add lib dependencies
+	target_link_libraries(bootstrap
+		android
+		native_app_glue
+		log)
+else()
+	if(WIN32)
+		set_source_files_properties(windows/main.rc PROPERTIES LANGUAGE RC)
+		add_executable(mygame ${SOURCES} windows/main.rc)
+	else()
+		add_executable(mygame ${SOURCES})
+	endif()
+	if(APPLE)
+		target_link_libraries(mygame PRIVATE "-framework AppKit")
+	elseif(NOT WIN32)
+		target_link_libraries(mygame PRIVATE
+			stdc++fs
+		)
+	endif()
+	target_link_libraries(mygame PRIVATE
+		jngl
+	)
+endif()
+
+file(GLOB GFX_FILES RELATIVE ${CMAKE_SOURCE_DIR}/data CONFIGURE_DEPENDS data/*.webp data/*.png
+                                                                        data/*/*.webp)
+file(GLOB SFX_FILES RELATIVE ${CMAKE_SOURCE_DIR}/data data/sfx/*.ogg)
+# configure_file(src/engine/datafiles.hpp.in include/datafiles.hpp @ONLY)
+target_include_directories(mygame PRIVATE ${CMAKE_BINARY_DIR}/include subprojects/cereal/include
+                                           subprojects/spine-runtimes/spine-c/spine-c/include)
+
+if(WIN32)
+	target_compile_definitions(mygame PRIVATE _USE_MATH_DEFINES)
+endif()
+
+if(CMAKE_BUILD_TYPE STREQUAL "Release")
+	set_target_properties(mygame PROPERTIES WIN32_EXECUTABLE 1)
+endif()
+```
+> Now you can Build and run your game with this three commands
+```
+cmake -Bbuild -DCMAKE_EXPORT_COMPILE_COMMANDS=1 -DCMAKE_BUILD_TYPE=Debug
+cmake --build build
+./build/mygame
+```
+6. To setup VS Code you have to edit or crate the config files.
+> .vscode/launch.json
+```
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"type": "lldb",
+			"request": "launch",
+			"name": "mygame (LLDB extension)",
+			"program": "${workspaceRoot}/build/mygame",
+			"args": [],
+			"cwd": "${workspaceRoot}",
+			"preLaunchTask": "build"
+		},
+		{
+			"name": "mygame (C/C++ extension)",
+			"type": "cppdbg",
+			"request": "launch",
+			"program": "${workspaceFolder}/build/mygame",
+			"args": [],
+			"stopAtEntry": false,
+			"cwd": "${workspaceFolder}",
+			"environment": [],
+			"MIMode": "gdb",
+			"windows": {
+				"miDebuggerPath": "C:/msys64/mingw64/bin/gdb.exe"
+			},
+			"setupCommands": [
+				{
+					"description": "Enable pretty-printing for gdb",
+					"text": "-enable-pretty-printing",
+					"ignoreFailures": true
+				}
+			],
+			"preLaunchTask": "build"
+		},
+		{
+			"type": "gdb",
+			"request": "launch",
+			"name": "mygame (GDB extension)",
+			"target": "./build/mygame",
+			"cwd": "${workspaceRoot}",
+			"valuesFormatting": "prettyPrinters",
+			"preLaunchTask": "build"
+		},
+	]
+}
+```
+> .vscode/tasks.json
+```
+{
+	"version": "2.0.0",
+	"windows": {
+		"command": "C:\\msys64\\usr\\bin\\bash.exe",
+		"args": ["-lc", "([ -f build/Makefile ] || (mkdir build && cd build && cmake -G'MSYS Makefiles' -DCMAKE_BUILD_TYPE=Debug .. && cd ..)) && cd build && make -j8"]
+	},
+	"linux": {
+		"args": ["-lc", "cd \"\"${workspaceRoot}\"\" && ([ -d build ] || (mkdir build && cd build && cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1 -DCMAKE_BUILD_TYPE=Debug ..)) && make -C build && $@"],
+		"command": "/bin/bash"
+	},
+	"osx": {
+		"args": ["-lc", "cd \"\"${workspaceRoot}\"\" && ([ -d build ] || (mkdir build && cd build && cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1 -DCMAKE_BUILD_TYPE=Debug ..)) && make -C build && $@"],
+		"command": "/bin/bash"
+	},
+	"options": {
+		"env": {
+			"LANG": "C.UTF-8",
+			"PYTHONUNBUFFERD": "1",
+			"MSYSTEM": "MINGW64",
+			"CHERE_INVOKING": "1"
+		}
+	},
+	"tasks": [
+		{
+			"label": "build",
+			"problemMatcher": {
+				"owner": "cpp",
+				"fileLocation": [
+					"autoDetect",
+					"${workspaceRoot}/build"
+				],
+				"pattern": {
+					"regexp": "^(.*):(\\d+):(\\d+):\\s+(warning|error|fatal error):\\s+(.*)$",
+					"file": 1,
+					"line": 2,
+					"column": 3,
+					"severity": 4,
+					"message": 5
+				}
+			},
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			}
+		},
+		{
+			"label": "rebuild_cache",
+			"problemMatcher": [],
+			"command": "/bin/bash",
+			"args": ["-c", "git submodule update && ninja rebuild_cache -Cbuild"]
+		}
+	],
+	"presentation": {
+		"echo": true,
+		"reveal": "always",
+		"focus": false,
+		"panel": "shared",
+		"showReuseMessage": true,
+		"clear": true
+	}
+}
+```
+> Now you can delete the old build folder and go to the debugging tab of VSCode and select `mygame (C/C++ extension)` and press F5
+
+
 6. Build for target platform
 7. Setup CI for target platform with [GitLab](gitlab.com)
 8. What’s next? Check out our [example game](https://gitlab.com/jhasse/ggj2020)
