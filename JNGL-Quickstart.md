@@ -4,10 +4,11 @@
 > * [Linux](https://github.com/jhasse/jngl#linux)
 > * [Mac](https://github.com/jhasse/jngl#mac)
 > * [Windows](https://github.com/jhasse/jngl#windows)
-3. Create a project folder with tree sub folders (src, data, subprojects) and a CMakeLists.txt. Than open the project folder with VS Code
+3. Create a project folder with tree sub folders (src, data, subprojects) and also a game.cpp in src and a CMakeLists.txt in the top folder. Than open the project folder with VS Code
 ```
 mygame/
 ├── src/
+│   └── game.cpp
 ├── data/
 ├── subprojects/
 └── CMakeLists.txt
@@ -131,7 +132,19 @@ cmake -Bbuild -DCMAKE_EXPORT_COMPILE_COMMANDS=1 -DCMAKE_BUILD_TYPE=Debug
 cmake --build build
 ./build/mygame
 ```
-6. To setup VS Code you have to edit or crate the config files.
+6. To setup VS Code you have to crate two config files in a .vscode folder. (Yes with the . in front of the folder name)
+```
+mygame/
+├── .vscode/
+│   ├── launch.json
+│   └── tasks.json
+├── src/
+│   └── game.cpp
+├── data/
+├── subprojects/
+└── CMakeLists.txt
+```
+
 > .vscode/launch.json
 ```json
 {
