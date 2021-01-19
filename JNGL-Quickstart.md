@@ -4,8 +4,19 @@
 > * [Linux](https://github.com/jhasse/jngl#linux)
 > * [Mac](https://github.com/jhasse/jngl#mac)
 > * [Windows](https://github.com/jhasse/jngl#windows)
-3. Create a MyJNGLGame Folder and open the folder with VS Code
-4. Create another folder called subprojects and clone JNGL into it
+3. Create a project folder with tree sub folders (src, data, subprojects) and a CMakeLists.txt. Than open the project folder with VS Code
+```
+myproject/
+├── src/
+├── data/
+├── subprojects/
+└── CMakeLists.txt
+```
+4. Clone JNGL into subprojects
+```
+cd subprojects
+git clone https://github.com/jhasse/jngl.git
+```
 5. Compile and run the [Hello World](https://github.com/jhasse/jngl/wiki/Tutorial2)
 > * Press F5 to Debugg your game 
 6. Build for target platform
