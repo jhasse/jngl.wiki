@@ -17,7 +17,7 @@ myproject/
 cd subprojects
 git clone https://github.com/jhasse/jngl.git
 ```
-5. Compile and run the [Hello World](https://github.com/jhasse/jngl/wiki/Tutorial2)
+5. Create a game.cpp file in src and add the [Hello World](https://github.com/jhasse/jngl/wiki/Tutorial2) code
 > * Press F5 to Debugg your game 
 6. Build for target platform
 7. Setup CI for target platform with [GitLab](gitlab.com)
