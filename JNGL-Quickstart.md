@@ -20,7 +20,7 @@ cd ..
 ```
 5. Create a game.cpp file in src and add the [Hello World](https://github.com/jhasse/jngl/wiki/Tutorial2) code
 6. Add this project setup in your CMakeLists.txt
-```
+```cmake
 cmake_minimum_required(VERSION 3.6)
 
 project(mygame LANGUAGES C CXX)
@@ -133,7 +133,7 @@ cmake --build build
 ```
 6. To setup VS Code you have to edit or crate the config files.
 > .vscode/launch.json
-```
+```json
 {
 	"version": "0.2.0",
 	"configurations": [
@@ -181,7 +181,7 @@ cmake --build build
 }
 ```
 > .vscode/tasks.json
-```
+```json
 {
 	"version": "2.0.0",
 	"windows": {
