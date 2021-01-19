@@ -1,8 +1,7 @@
-## Tutorials
+# Tutorials
 
-* [[How to build JNGL on macOS|BuildMac]]
-* [[How to build JNGL on Linux|BuildLinux]]
-* [[How to build JNGL for Android|BuildAndroid]]
-* [[How to build JNGL for iOS|BuildiOS]]
-* [[How to build JNGL for the UWP (Xbox, Windows Store)|BuildUWP]]
-* [[Tutorial index|TutorialIndex]]
+* [[:runner: Quickstart|JNGL-Quickstart]]
+* [[First window|Tutorial1]]
+* [[Printing text|Tutorial2]]
+* [[Drawing images|Tutorial3]]
+* more tutorials coming soon
