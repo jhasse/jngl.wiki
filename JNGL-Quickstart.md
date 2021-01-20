@@ -1,10 +1,14 @@
+Quickstart as Video
+[![Quickstart as Video](https://img.youtube.com/vi/Gbnxdec67NQ/0.jpg)](https://www.youtube.com/watch?v=Gbnxdec67NQ)
+
+
 
 1. (Optional but recommended) Install [VS Code](https://code.visualstudio.com/) and the [C++](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) and [CMake](https://marketplace.visualstudio.com/items?itemName=twxs.cmake) extension
 2. Install dependencies:
 > * [Linux](https://github.com/jhasse/jngl#linux)
 > * [Mac](https://github.com/jhasse/jngl#mac)
 > * [Windows](https://github.com/jhasse/jngl#windows)
-3. Create a project folder with tree sub folders (src, data, subprojects) and also a game.cpp in src and a CMakeLists.txt in the top folder. Than open the project folder with VS Code
+3. Create a project folder with three sub folders (src, data, subprojects) and also a game.cpp in src and a CMakeLists.txt in the top folder. Than open the project folder with VS Code
 ```
 mygame/
 ├── src/
@@ -126,13 +130,13 @@ if(CMAKE_BUILD_TYPE STREQUAL "Release")
 	set_target_properties(mygame PROPERTIES WIN32_EXECUTABLE 1)
 endif()
 ```
-> Now you can Build and run your game with this three commands
+> Now you can Build and run your game with these three commands
 ```
 cmake -Bbuild -DCMAKE_EXPORT_COMPILE_COMMANDS=1 -DCMAKE_BUILD_TYPE=Debug
 cmake --build build
 ./build/mygame
 ```
-7. To setup VS Code you have to crate two config files in a .vscode folder. (Yes with the . in front of the folder name)
+7. To setup VS Code you have to create two config files in a .vscode folder. (Yes with the . in front of the folder name)
 ```
 mygame/
 ├── .vscode/
