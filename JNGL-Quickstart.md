@@ -8,6 +8,9 @@ Quickstart as Video
 > * [Linux](https://github.com/jhasse/jngl#linux)
 > * [Mac](https://github.com/jhasse/jngl#mac)
 > * [Windows](https://github.com/jhasse/jngl#windows)
+
+
+
 3. Create a project folder with three sub folders (src, data, subprojects) and also a game.cpp in src and a CMakeLists.txt in the top folder. Than open the project folder with VS Code
 ```
 mygame/
@@ -98,8 +101,7 @@ if(ANDROID)
 		log)
 else()
 	if(WIN32)
-		set_source_files_properties(windows/main.rc PROPERTIES LANGUAGE RC)
-		add_executable(mygame ${SOURCES} windows/main.rc)
+		add_executable(mygame ${SOURCES})
 	else()
 		add_executable(mygame ${SOURCES})
 	endif()
@@ -130,13 +132,38 @@ if(CMAKE_BUILD_TYPE STREQUAL "Release")
 	set_target_properties(mygame PROPERTIES WIN32_EXECUTABLE 1)
 endif()
 ```
-> Now you can Build and run your game with these three commands
+7. Now on Mac and Linux you can build and run your game with these three commands.
 ```
 cmake -Bbuild -DCMAKE_EXPORT_COMPILE_COMMANDS=1 -DCMAKE_BUILD_TYPE=Debug
 cmake --build build
 ./build/mygame
 ```
-7. To setup VS Code you have to create two config files in a .vscode folder. (Yes with the . in front of the folder name)
+On Windows please use the Mingw64 Shell you have installed in step 2.
+VSCode uses Powershell on windows by default.
+To change that for your project create .vscode/settings.json with this content.
+Maybe you have to reload VSCode and allow to change the terminal.
+
+```
+{
+"terminal.integrated.shellArgs.windows": [
+    "--login"
+  ],
+  "terminal.integrated.shell.windows": "C:\\msys64\\usr\\bin\\bash.exe",
+  "terminal.integrated.env.windows": {
+    "MSYSTEM": "MINGW64",
+    "MSYS2_PATH_TYPE": "inherit",
+    "CHERE_INVOKING": "1"
+  },
+}
+```
+Then run this tree commands.
+```
+cmake -Bbuild -DCMAKE_EXPORT_COMPILE_COMMANDS=1 -DCMAKE_BUILD_TYPE=Debug
+cmake --build build
+./build/Debug/mygame.exe
+```
+
+8. To setup VS Code you have to create two config files in a .vscode folder. (Yes with the . in front of the folder name)
 ```
 mygame/
 ├── .vscode/
@@ -261,7 +288,7 @@ mygame/
 	}
 }
 ```
-8. Now you can delete the old build folder and go to the debugging tab of VSCode and select `mygame (C/C++ extension)` and press F5
+9. Now you can delete the old build folder and go to the debugging tab of VSCode and select `mygame (C/C++ extension)` and press F5
 
 
 <!---
