@@ -158,9 +158,9 @@ Maybe you have to reload VSCode and allow to change the terminal.
 ```
 Then run this tree commands.
 ```
-cmake -Bbuild -DCMAKE_EXPORT_COMPILE_COMMANDS=1 -DCMAKE_BUILD_TYPE=Debug
+cmake -H. -Bbuild -DCMAKE_BUILD_TYPE=Debug -DBUILD_SHARED_LIBS=0 -G"MSYS Makefiles"
 cmake --build build
-./build/Debug/mygame.exe
+./build/mygame.exe
 ```
 
 8. To setup VS Code you have to create two config files in a .vscode folder. (Yes with the . in front of the folder name)
