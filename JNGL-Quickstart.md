@@ -3,7 +3,7 @@ Quickstart as Video
 
 
 
-1. (Optional but recommended) Install [VS Code](https://code.visualstudio.com/) and the [C++](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) and [CMake](https://marketplace.visualstudio.com/items?itemName=twxs.cmake) extension
+1. (Optional but recommended) Install [VS Code](https://code.visualstudio.com/) and the [C++](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) and [CMake](https://marketplace.visualstudio.com/items?itemName=twxs.cmake) extension ([CodeLLDB](https://marketplace.visualstudio.com/items?itemName=vadimcn.vscode-lldb) might be needed for debugging)
 2. Install dependencies:
 > * [Linux](https://github.com/jhasse/jngl#linux)
 > * [Mac](https://github.com/jhasse/jngl#mac)
@@ -156,7 +156,7 @@ Maybe you have to reload VSCode and allow to change the terminal.
   },
 }
 ```
-Then run this tree commands.
+Then run this three commands.
 ```
 cmake -H. -Bbuild -DCMAKE_BUILD_TYPE=Debug -DBUILD_SHARED_LIBS=0 -G"MSYS Makefiles"
 cmake --build build
