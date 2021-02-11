@@ -11,7 +11,7 @@ Quickstart as Video
 
 
 
-3. Create a project folder with three sub folders (src, data, subprojects) and also a game.cpp in src and a CMakeLists.txt in the top folder. Than open the project folder with VS Code
+3. Create a project folder with three sub folders (src, data, subprojects) and also a game.cpp in src and a CMakeLists.txt in the top folder. Then open the project folder with VS Code
 ```
 mygame/
 ├── src/
