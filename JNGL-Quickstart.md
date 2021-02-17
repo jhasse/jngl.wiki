@@ -26,6 +26,9 @@ cd subprojects
 git clone https://github.com/jhasse/jngl.git
 cd ..
 ```
+
+> Alternatively, if you are using git as your revision system, you can also use `git submodule add https://github.com/jhasse/jngl.git` which adds JNGL as a submodule (see https://git-scm.com/book/en/v2/Git-Tools-Submodules)
+
 5. Create a game.cpp file in src and add the [Hello World](https://github.com/jhasse/jngl/wiki/Tutorial2) code
 6. Add this project setup in your CMakeLists.txt
 ```cmake
