@@ -12,3 +12,4 @@
 * [[tvOS|tvOS]]
 * [[Web|Web]]
 * [[Xbox (UWP)|Xbox]]
+* [[Windows|Windows]]
