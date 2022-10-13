@@ -1,10 +1,7 @@
 # Tutorials
 
 * [[:runner: Quickstart|JNGL-Quickstart]]
-* [[First window|Tutorial1]]
-* [[Printing text|Tutorial2]]
-* [[Drawing images|Tutorial3]]
-* more tutorials coming soon
+* [ 🗳️ Pong Tutorial](https://github.com/pinguin999/my-jngl-starter)
 
 # Platform-specific
 
