@@ -28,3 +28,13 @@ B -->|Graphics| D(OpenGL ES)
 F --> G(OpenSL ES)
 F -->|Android 8.1+| AAudio
 ```
+
+## iOS
+```mermaid
+flowchart LR
+
+A[Game] --> B[JNGL] -->|Windowing|C(UIKit)
+B -->|Audio| D(CoreAudio)
+B -->|Controller| F(GameController)
+B -->|Graphics| G(OpenGL ES 3.0)
+```
