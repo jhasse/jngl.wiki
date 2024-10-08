@@ -10,3 +10,11 @@
 * [[Web|Web]]
 * [[Xbox (UWP)|Xbox]]
 * [[Windows|Windows]]
+
+# Tips and Tricks
+
+Removing tags from OGG files:
+
+```sh
+vorbiscomment -w foo.ogg < /dev/null
+```
