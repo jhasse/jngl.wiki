@@ -291,7 +291,7 @@ mygame/
 	}
 }
 ```
-9. Now you can delete the old build folder and go to the debugging tab of VSCode and select `mygame (C/C++ extension)` and press F5
+9. Now you can delete the old build folder and go to the debugging tab of VSCode and select `mygame (C/C++ extension)` and press <kbd>F5</kbd>
 
 
 <!---
